@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { View, Text, StyleSheet, FlatList, TouchableOpacity } from "react-native";
+import { View, Text, StyleSheet, FlatList, TouchableOpacity, Platform } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Feather } from "@expo/vector-icons";
 import { useNavigation } from "@react-navigation/native";
@@ -16,60 +16,71 @@ export default function Home() {
     const { cart } = useCart();
     const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
     const [products] = useState<Product[]>(listProducts);
+    const isWeb = Platform.OS === "web";
 
     return (
-        <SafeAreaView style={styles.container}>
-            <LinearGradient
-                colors={["#0b68f3", "#ffffff"]}
-                start={{ x: 0, y: 0 }}
-                end={{ x: 1, y: 1 }}
-                style={styles.gradient}
-            >
-               
+        <View style={styles.safeAreaWrapper}>
 
-            <View style={styles.cartContent}>
-                <Text style={styles.title}>Lista de produtos</Text>
+            <SafeAreaView style={[styles.container, isWeb && { width: 600 }]}>
 
-                <TouchableOpacity
-                    style={styles.cartButton}
-                    onPress={() => navigation.navigate("Cart")}
-                >
-                    {cart.length > 0 && (
-                        <View style={styles.dot}>
-                            <Text style={styles.dotText}>{totalItems}</Text>
-                        </View>
+
+
+                <View style={styles.cartContent}>
+                    <Text style={styles.title}>Lista de produtos</Text>
+
+                    <TouchableOpacity
+                        style={styles.cartButton}
+                        onPress={() => navigation.navigate("Cart")}
+                    >
+                        {cart.length > 0 && (
+                            <View style={styles.dot}>
+                                <Text style={styles.dotText}>{totalItems}</Text>
+                            </View>
+                        )}
+
+                        <Feather name="shopping-cart" size={30} color="#f8f5f5" />
+                    </TouchableOpacity>
+                </View>
+
+                <FlatList
+                    data={products}
+                    keyExtractor={(item) => item.id}
+                    renderItem={({ item }) => (
+                        <ProductItem item={item} />
                     )}
-
-                    <Feather name="shopping-cart" size={30} color="#f8f5f5" />
-                </TouchableOpacity>
-            </View>
-
-            <FlatList
-                data={products}
-                keyExtractor={(item) => item.id}
-                renderItem={({ item }) => (
-                    <ProductItem item={item} />
-                )}
-            />
-             {/* conteúdo */}
-            </LinearGradient>
+                />
+                {/* conteúdo */}
+            
         </SafeAreaView>
+        </View >
+
     );
 }
 
 
 
 const styles = StyleSheet.create({
+    safeAreaWrapper: {
+        flex: 1,
+        alignItems: "center",
+        backgroundColor: "#bdbdbd",
+    },
     container: {
         flex: 1,
-        backgroundColor: "#bdbdbd",
-        // ,
+        borderTopRightRadius:16,
+        borderTopLeftRadius:16,
+        marginTop: 0,
+        paddingTop:16,
+        paddingLeft:16,
+        paddingRight:16,
+        backgroundColor: "#13899efb",
+        width: "100%",
     },
-    gradient:{
+    gradient: {
         flex: 1,
         paddingHorizontal: 14,
-        borderTopRightRadius:25,
-        borderTopLeftRadius:25,
+        borderTopRightRadius: 25,
+        borderTopLeftRadius: 25,
     },
     cartContent: {
         flexDirection: "row",

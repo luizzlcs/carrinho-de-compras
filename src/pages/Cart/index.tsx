@@ -12,6 +12,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { Feather } from "@expo/vector-icons";
 import { useCart } from "../../context/CartContext";
 import CartItemRow from '../../components/CartIntemRow/CartItemRow'
+import { Platform } from "react-native";
 
 export default function Cart() {
     const { cart, increaseQty, decreaseQty, clearCart } = useCart();
@@ -23,8 +24,10 @@ export default function Cart() {
         0
     );
 
+    const isWeb = Platform.OS === "web";
+
     return (
-        <SafeAreaView style={styles.container}>
+        <SafeAreaView style={[styles.container, isWeb && { width: 600}] }>
             {cart.length === 0 ? (
                 <Text style={styles.empty}>Seu carrinho está vazio</Text>
             ) : (
@@ -55,12 +58,14 @@ export default function Cart() {
 
 const styles = StyleSheet.create({
     container: {
+        justifyContent: "center",
+        alignSelf: "center",
+        flex: 1,    
         paddingTop:16,
         marginTop: 0,
-        flex: 1,
         paddingLeft: 16,
         paddingRight: 16,
-        backgroundColor: "#f5dfdf",
+        backgroundColor: "#62a8b1",
     },
     title: {
         fontSize: 22,
@@ -70,7 +75,8 @@ const styles = StyleSheet.create({
     empty: {
         textAlign: "center",
         marginTop: 40,
-        color: "#999",
+        color: "#ffffff",
+        fontSize: 18,
     },
     item: {
         flexDirection: "row",
@@ -110,10 +116,12 @@ const styles = StyleSheet.create({
         fontSize: 18,
         fontWeight: "bold",
         marginBottom: 12,
+        color: "#ffffff",
     },
     clearButton: {
-        backgroundColor: "#e74c3c",
+        backgroundColor: "#fd943e",
         padding: 12,
+        marginBottom:10,
         borderRadius: 6,
         alignItems: "center",
     },
